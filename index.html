@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="India's finest electric bikes by Sparkonev. Premium e-bikes for every road."/>
+<title>Sparkonev Bikes — Electric Bikes India</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #080808;
+    --charcoal: #111111;
+    --panel: #141414;
+    --volt: #ff6b00;
+    --volt-dim: #cc5500;
+    --volt-glow: rgba(255,107,0,0.15);
+    --white: #f0f0f0;
+    --muted: #777;
+    --border: #222;
+    --card-bg: #151515;
+    --danger: #ff3333;
+    --success: #00bb55;
+    --inr: '₹';
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--volt); border-radius: 3px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+    background: rgba(8,8,8,0.95); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.7rem; font-weight: 900; letter-spacing: 3px; text-decoration: none; color: var(--white); }
+  .nav-logo span { color: var(--volt); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--volt); }
+  .nav-right { display: flex; gap: 0.75rem; align-items: center; }
+  .nav-india { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); padding: 0.3rem 0.7rem; border-radius: 20px; }
+  .nav-admin-btn {
+    background: transparent; border: 1px solid var(--volt); color: var(--volt);
+    padding: 0.4rem 1rem; border-radius: 4px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; letter-spacing: 1px; transition: all 0.2s; text-transform: uppercase;
+  }
+  .nav-admin-btn:hover { background: var(--volt); color: var(--white); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--white); display: block; transition: all 0.3s; }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    background: rgba(8,8,8,0.98); border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5%; flex-direction: column; gap: 1.2rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { text-decoration: none; color: var(--muted); font-size: 1rem; font-weight: 500; transition: color 0.2s; }
+  .mobile-nav a:hover { color: var(--volt); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    background:
+      radial-gradient(ellipse 70% 80% at 65% 50%, rgba(255,107,0,0.07) 0%, transparent 60%),
+      var(--black);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-img {
+    position: absolute; top: 0; right: -5%; bottom: 0; width: 55%;
+    background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&q=80') center/cover no-repeat;
+    opacity: 0.12;
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 30%, black 60%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 30%, black 60%);
+  }
+  .hero-content { max-width: 600px; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--volt-glow); border: 1px solid rgba(255,107,0,0.3);
+    color: var(--volt); font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--volt); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.4); } }
+  .hero-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(3.8rem, 8vw, 7rem); font-weight: 900; line-height: 0.9; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero-title .line2 { color: var(--volt); display: block; }
+  .hero-sub { font-size: 1rem; color: #888; line-height: 1.75; max-width: 440px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .btn-primary {
+    background: var(--volt); color: var(--white); font-weight: 700; font-size: 0.88rem;
+    padding: 0.9rem 2rem; border: none; border-radius: 4px; cursor: pointer;
+    letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--volt-dim); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,0,0.3); }
+  .btn-outline {
+    background: transparent; color: var(--white); font-weight: 600; font-size: 0.88rem;
+    padding: 0.9rem 2rem; border: 1px solid #333; border-radius: 4px; cursor: pointer;
+    letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--volt); color: var(--volt); }
+  .hero-stats { display: flex; gap: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.4rem; font-weight: 900; color: var(--volt); line-height: 1; }
+  .stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* LOADING STATE */
+  .loading-state { text-align: center; padding: 5rem 2rem; grid-column: 1/-1; }
+  .spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--volt); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1rem; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-state p { color: var(--muted); font-size: 0.9rem; }
+
+  /* ERROR STATE */
+  .error-state { text-align: center; padding: 4rem 2rem; grid-column: 1/-1; }
+  .error-state .error-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .error-state h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--danger); }
+  .error-state p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; max-width: 400px; margin: 0 auto; }
+  .retry-btn { background: none; border: 1px solid var(--volt); color: var(--volt); padding: 0.6rem 1.5rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600; margin-top: 1.5rem; transition: all 0.2s; }
+  .retry-btn:hover { background: var(--volt); color: var(--white); }
+
+  /* SECTIONS */
+  section { padding: 100px 5%; }
+  .section-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; color: var(--volt); text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 900; text-transform: uppercase; line-height: 1; margin-bottom: 1rem; }
+  .section-sub { color: var(--muted); font-size: 0.92rem; line-height: 1.75; max-width: 480px; }
+
+  /* PRODUCTS */
+  #products { background: var(--charcoal); }
+  .products-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem; }
+  .products-count { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 20px; align-self: flex-end; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+
+  .bike-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: pointer; display: flex; flex-direction: column;
+  }
+  .bike-card:hover { border-color: var(--volt); transform: translateY(-5px); box-shadow: 0 16px 40px rgba(255,107,0,0.12); }
+  .bike-card-img-wrap { position: relative; height: 220px; overflow: hidden; background: #1a1a1a; }
+  .bike-card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+  .bike-card:hover .bike-card-img { transform: scale(1.04); }
+  .bike-card-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: linear-gradient(135deg, #1a1a1a, #252525); }
+  .bike-card-cat-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(8,8,8,0.85); border: 1px solid rgba(255,107,0,0.4);
+    color: var(--volt); font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 20px;
+    backdrop-filter: blur(8px);
+  }
+  .bike-card-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+  .bike-card-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; line-height: 1; }
+  .bike-card-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.2rem; flex: 1; }
+  .bike-specs-row { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 1.3rem; }
+  .spec-cell { flex: 1; padding: 0.65rem 0.5rem; text-align: center; border-right: 1px solid var(--border); }
+  .spec-cell:last-child { border-right: none; }
+  .spec-cell-val { font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--white); }
+  .spec-cell-key { font-size: 0.6rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+  .bike-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+  .bike-price-wrap {}
+  .bike-price-label { font-size: 0.62rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .bike-price { font-family: 'Barlow Condensed', sans-serif; font-size: 1.7rem; font-weight: 900; color: var(--volt); line-height: 1; }
+  .enquire-btn {
+    background: var(--volt); color: var(--white); border: none; padding: 0.55rem 1.1rem;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; border-radius: 4px;
+    cursor: pointer; text-transform: uppercase; transition: all 0.2s; white-space: nowrap;
+  }
+  .enquire-btn:hover { background: var(--volt-dim); }
+
+  /* WHY */
+  #why { background: var(--black); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .why-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 2rem 1.75rem; transition: border-color 0.3s, transform 0.3s;
+  }
+  .why-card:hover { border-color: var(--volt); transform: translateY(-3px); }
+  .why-icon { font-size: 2.2rem; margin-bottom: 1.25rem; display: block; }
+  .why-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .why-text { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+
+  /* CONTACT */
+  #contact { background: var(--charcoal); }
+  .contact-details { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+
+  .contact-row { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-row-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; width: 36px; height: 36px; background: var(--volt-glow); border: 1px solid rgba(255,107,0,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .contact-row-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; color: var(--volt); text-transform: uppercase; margin-bottom: 3px; }
+  .contact-row-val { font-size: 0.92rem; color: var(--white); line-height: 1.5; }
+  .contact-row-val a { color: var(--white); text-decoration: none; transition: color 0.2s; }
+  .contact-row-val a:hover { color: var(--volt); }
+
+  /* CONTACT FORM */
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 90;
+    width: 56px; height: 56px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .wa-tooltip {
+    position: absolute; right: 68px; top: 50%; transform: translateY(-50%);
+    background: #111; border: 1px solid var(--border); color: var(--white);
+    font-size: 0.78rem; white-space: nowrap; padding: 0.4rem 0.8rem; border-radius: 4px;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* FOOTER */
+  footer { background: #050505; border-top: 1px solid var(--border); padding: 2.5rem 5%; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 900; letter-spacing: 3px; }
+  .footer-logo span { color: var(--volt); }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+  .footer-socials { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.9rem; text-decoration: none; transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--volt); color: var(--volt); background: var(--volt-glow); }
+
+  /* ENQUIRY MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    width: 100%; max-width: 460px; padding: 2.5rem; position: relative;
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn { from { opacity:0; transform:scale(0.95) translateY(10px); } to { opacity:1; transform:none; } }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: 1px solid var(--border); color: var(--muted); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; transition: all 0.2s; }
+  .modal-close:hover { border-color: var(--danger); color: var(--danger); }
+  .modal-bike-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; color: var(--volt); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .modal-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1.75rem; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 5.5rem; right: 2rem; z-index: 999;
+    background: var(--volt); color: var(--white); padding: 0.8rem 1.4rem;
+    border-radius: 6px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px;
+    transform: translateY(80px); opacity: 0; transition: all 0.35s ease;
+    box-shadow: 0 4px 20px rgba(255,107,0,0.35);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-india { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 2rem; }
+    .products-top { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 70px 5%; }
+    .hero { padding: 100px 5% 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">SPARKON<span>EV</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Bikes</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-india">🇮🇳 India</span>
+    <button class="nav-admin-btn" onclick="openAdmin()">⚙ Manage</button>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#products" onclick="toggleMobile()">🏍 Bikes</a>
+  <a href="#why" onclick="toggleMobile()">⭐ Why Us</a>
+  <a href="#contact" onclick="toggleMobile()">📞 Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-img"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Now Available Across India</div>
+    <h1 class="hero-title">
+      Ride Smarter,<br/>
+      <span class="line2">Go Electric</span>
+    </h1>
+    <p class="hero-sub" id="heroTagline">Premium electric bikes built for Indian roads. Zero fuel costs, zero emissions — pure performance from the first ride.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">🏍 Explore Bikes</a>
+      <a href="#contact" class="btn-outline">📞 Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="statCount">—</div>
+        <div class="stat-label">Models</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">150<small style="font-size:1rem">km</small></div>
+        <div class="stat-label">Max Range</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">₹0</div>
+        <div class="stat-label">Fuel Cost</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3yr</div>
+        <div class="stat-label">Warranty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-top reveal">
+    <div>
+      <p class="section-eyebrow">Our Fleet</p>
+      <h2 class="section-title">Electric Bikes</h2>
+      <p class="section-sub">Every model engineered for Indian roads — city commutes, long rides, and everything in between.</p>
+    </div>
+    <div class="products-count" id="productsCount">Loading...</div>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Fetching bikes from catalogue...</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="reveal">
+    <p class="section-eyebrow">Why Choose Us</p>
+    <h2 class="section-title">Built for Bharat</h2>
+    <p class="section-sub">Every bike we sell is tested on Indian roads and backed by our service promise.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">⚡</span>
+      <div class="why-title">Fast Charging</div>
+      <p class="why-text">Charge to 80% in under 2 hours. Compatible with standard Indian 5A home sockets.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🛡️</span>
+      <div class="why-title">3 Year Warranty</div>
+      <p class="why-text">Comprehensive warranty on motor, battery, and frame — with pan-India service network.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Zero Fuel Cost</div>
+      <p class="why-text">Save up to ₹60,000/year on fuel. With FAME-II subsidies, your EV costs even less.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🔧</span>
+      <div class="why-title">Free Servicing</div>
+      <p class="why-text">First year servicing completely free at any of our 50+ authorized service centers.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🏦</span>
+      <div class="why-title">Easy EMI</div>
+      <p class="why-text">0% EMI options available. Start riding from as low as ₹2,999/month with zero down payment.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🌍</span>
+      <div class="why-title">Eco Friendly</div>
+      <p class="why-text">Every km on our bike saves 200g of CO₂. Be part of India's clean energy movement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal" style="margin-bottom:3rem">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title">Visit Our Showroom</h2>
+    <p class="section-sub">Walk in anytime. No appointment needed. Our experts will guide you to the perfect bike.</p>
+  </div>
+  <div class="contact-details" id="contactDetails">
+    <div class="loading-state" style="padding:2rem 0">
+      <div class="spinner"></div>
+      <p>Loading contact info...</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">SPARKON<span>EV</span> BIKES</div>
+    <div class="footer-copy" id="footerCopy">© 2025 Sparkonev Bikes India. All rights reserved.</div>
+    <div class="footer-socials" id="footerSocials">
+      <a class="social-btn" href="#" title="Instagram">📸</a>
+      <a class="social-btn" href="#" title="Facebook">📘</a>
+      <a class="social-btn" href="#" title="WhatsApp">💬</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" id="waFloat" href="#" target="_blank" title="Chat on WhatsApp">
+  💬
+  <span class="wa-tooltip">Chat on WhatsApp</span>
+</a>
+
+
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ADMIN PANEL (password protected) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="adminOverlay" onclick="handleAdminOverlay(event)" style="z-index:300">
+  <div class="modal-box" style="max-width:820px;max-height:90vh;overflow-y:auto;padding:2rem">
+
+    <!-- PASSWORD SCREEN -->
+    <div id="adminLogin">
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+      <div style="text-align:center;padding:2rem 0">
+        <div style="font-size:3rem;margin-bottom:1rem">🔐</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;text-transform:uppercase;margin-bottom:0.5rem">Admin Access</div>
+        <div style="color:var(--muted);font-size:0.85rem;margin-bottom:2rem">Enter password to manage your website</div>
+        <div style="max-width:300px;margin:0 auto">
+          <input type="password" id="adminPass" placeholder="Enter admin password"
+            style="width:100%;background:#0d0d0d;border:1px solid var(--border);border-radius:5px;color:var(--white);font-size:0.9rem;padding:0.75rem 1rem;outline:none;margin-bottom:1rem;font-family:'Inter',sans-serif"
+            onkeydown="if(event.key==='Enter')checkPass()"/>
+          <button onclick="checkPass()" class="btn-primary" style="width:100%;justify-content:center">Unlock Panel</button>
+          <div id="passError" style="color:var(--danger);font-size:0.8rem;margin-top:0.75rem;display:none">❌ Incorrect password. Try: <strong>sparkonev2025</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN CONTENT -->
+    <div id="adminContent" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;text-transform:uppercase">
+          Admin <span style="color:var(--volt)">Panel</span>
+        </div>
+        <div style="display:flex;gap:0.75rem">
+          <button onclick="refreshData()" style="background:none;border:1px solid var(--border);color:var(--muted);padding:0.4rem 1rem;border-radius:4px;cursor:pointer;font-size:0.8rem;transition:all 0.2s" onmouseover="this.style.borderColor='var(--volt)';this.style.color='var(--volt)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">🔄 Refresh</button>
+          <button class="modal-close" style="position:static" onclick="closeAdmin()">✕</button>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div style="display:flex;gap:0.5rem;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:1rem;flex-wrap:wrap">
+        <button class="atab active" data-tab="sheet-info" onclick="switchAdminTab(this,'sheet-info')">📋 Sheet Guide</button>
+        <button class="atab" data-tab="preview" onclick="switchAdminTab(this,'preview')">👁 Preview Bikes</button>
+        <button class="atab" data-tab="contact-preview" onclick="switchAdminTab(this,'contact-preview')">📞 Preview Contact</button>
+      </div>
+      <style>
+        .atab { background:none;border:1px solid var(--border);color:var(--muted);padding:0.5rem 1.1rem;border-radius:4px;cursor:pointer;font-size:0.82rem;font-weight:600;letter-spacing:0.5px;transition:all 0.2s; }
+        .atab.active { background:var(--volt);color:var(--white);border-color:var(--volt); }
+        .atab-content { display:none; }
+        .atab-content.active { display:block; }
+      </style>
+
+      <!-- TAB: Sheet Guide -->
+      <div class="atab-content active" id="tab-sheet-info">
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-bottom:1.5rem">
+          <div style="font-size:0.7rem;font-weight:700;letter-spacing:2px;color:var(--volt);text-transform:uppercase;margin-bottom:0.75rem">How to Add/Edit Products</div>
+          <p style="color:var(--muted);font-size:0.85rem;line-height:1.7;margin-bottom:1rem">
+            Open your Google Sheet → Go to <strong style="color:var(--white)">"bikes"</strong> tab → Add or edit rows. The website fetches data live — refresh the page to see changes.
+          </p>
+          <div style="background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:1rem;font-size:0.78rem;color:#aaa;font-family:monospace;line-height:2">
+            <span style="color:var(--volt)">Column A:</span> name &nbsp;&nbsp;
+            <span style="color:var(--volt)">Column B:</span> category &nbsp;&nbsp;
+            <span style="color:var(--volt)">Column C:</span> price (numbers only, e.g. 89999)<br/>
+            <span style="color:var(--volt)">Column D:</span> range &nbsp;&nbsp;
+            <span style="color:var(--volt)">Column E:</span> speed &nbsp;&nbsp;
+            <span style="color:var(--volt)">Column F:</span> power<br/>
+            <span style="color:var(--volt)">Column G:</span> image (full URL) &nbsp;&nbsp;
+            <span style="color:var(--volt)">Column H:</span> description
+          </div>
+        </div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:1.5rem">
+          <div style="font-size:0.7rem;font-weight:700;letter-spacing:2px;color:var(--volt);text-transform:uppercase;margin-bottom:0.75rem">How to Edit Contact Info</div>
+          <p style="color:var(--muted);font-size:0.85rem;line-height:1.7;margin-bottom:1rem">
+            Go to <strong style="color:var(--white)">"contact"</strong> tab → Edit values in Column B. Row order must stay the same.
+          </p>
+          <div style="background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:1rem;font-size:0.78rem;color:#aaa;font-family:monospace;line-height:2">
+            <span style="color:var(--volt)">biz_name</span> | <span style="color:var(--volt)">phone</span> | <span style="color:var(--volt)">email</span> | <span style="color:var(--volt)">whatsapp</span><br/>
+            <span style="color:var(--volt)">address</span> | <span style="color:var(--volt)">hours</span> | <span style="color:var(--volt)">instagram</span> | <span style="color:var(--volt)">facebook</span><br/>
+            <span style="color:var(--volt)">tagline</span> | <span style="color:var(--volt)">city</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Preview Bikes -->
+      <div class="atab-content" id="tab-preview">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:2px;color:var(--volt);text-transform:uppercase;margin-bottom:1rem">Live from Google Sheet</div>
+        <div id="adminBikePreview" style="display:flex;flex-direction:column;gap:0.75rem">
+          <p style="color:var(--muted);font-size:0.88rem">Click Refresh to load latest bikes.</p>
+        </div>
+      </div>
+
+      <!-- TAB: Preview Contact -->
+      <div class="atab-content" id="tab-contact-preview">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:2px;color:var(--volt);text-transform:uppercase;margin-bottom:1rem">Live Contact Info</div>
+        <div id="adminContactPreview" style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:1.5rem">
+          <p style="color:var(--muted);font-size:0.88rem">Click Refresh to load contact info.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// CONFIG — Google Sheets
+// ═══════════════════════════════════════
+const SHEET_ID = '10_Pfpw5XUPbvx28QsB37aBguqfkTxsfsyW1KErwdrl0';
+const API_KEY  = 'AIzaSyAVYZMupDPiwqi1FOfuyoc12_OleGmIZ74';
+const BIKES_RANGE   = 'bikes!A2:H100';
+const CONTACT_RANGE = 'contact!A1:B20';
+const BASE_URL = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values`;
+
+// Admin password (change this!)
+const ADMIN_PASSWORD = 'sparkonev2025';
+
+// ═══════════════════════════════════════
+// FORMAT INR
+// ═══════════════════════════════════════
+function formatINR(val) {
+  // Strip commas, currency symbols, spaces — keep digits only
+  const cleaned = String(val || '').replace(/[^0-9]/g, '');
+  const num = parseInt(cleaned, 10);
+  if (isNaN(num)) return val;
+  return '₹' + num.toLocaleString('en-IN');
+}
+
+// ═══════════════════════════════════════
+// FETCH BIKES
+// ═══════════════════════════════════════
+async function fetchBikes() {
+  try {
+    const url = `${BASE_URL}/${encodeURIComponent(BIKES_RANGE)}?key=${API_KEY}`;
+    const res = await fetch(url, { method: 'GET', mode: 'cors' });
+    if (!res.ok) {
+      const errBody = await res.text();
+      console.error('Bikes API error body:', errBody);
+      throw new Error(`HTTP ${res.status}: ${errBody}`);
+    }
+    const data = await res.json();
+    const rows = data.values || [];
+    return rows
+      .filter(r => r[0] && String(r[0]).trim())
+      .map((r, i) => ({
+        id:       `bike_${i}`,
+        name:     (r[0] || '').trim(),
+        category: (r[1] || 'Electric Bike').trim(),
+        price:    (r[2] || '').trim(),
+        range:    (r[3] || '').trim(),
+        speed:    (r[4] || '').trim(),
+        power:    (r[5] || '').trim(),
+        image:    (r[6] || '').trim(),
+        desc:     (r[7] || '').trim(),
+      }));
+  } catch (err) {
+    console.error('Bikes fetch error:', err);
+    throw err;
+  }
+}
+
+// ═══════════════════════════════════════
+// FETCH CONTACT
+// ═══════════════════════════════════════
+async function fetchContact() {
+  try {
+    const url = `${BASE_URL}/${encodeURIComponent(CONTACT_RANGE)}?key=${API_KEY}`;
+    const res = await fetch(url, { method: 'GET', mode: 'cors' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const rows = data.values || [];
+    const obj = {};
+    rows.forEach(r => { if (r[0]) obj[r[0].trim()] = (r[1] || '').trim(); });
+    return obj;
+  } catch (err) {
+    console.error('Contact fetch error:', err);
+    return {};
+  }
+}
+
+// ═══════════════════════════════════════
+// RENDER BIKES
+// ═══════════════════════════════════════
+function renderBikes(bikes) {
+  const grid = document.getElementById('productsGrid');
+  const count = document.getElementById('productsCount');
+  const stat  = document.getElementById('statCount');
+  stat.textContent = bikes.length;
+  count.textContent = `${bikes.length} model${bikes.length !== 1 ? 's' : ''} available`;
+
+
+
+  if (!bikes.length) {
+    grid.innerHTML = `
+      <div class="error-state">
+        <div class="error-icon">🏍</div>
+        <h3>No Bikes Found</h3>
+        <p>Add bikes to the "bikes" tab in your Google Sheet. They will appear here automatically.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = bikes.map(b => `
+    <div class="bike-card reveal" >
+      <div class="bike-card-img-wrap">
+        ${b.image
+          ? `<img class="bike-card-img" src="${b.image}" alt="${escHtml(b.name)}"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+             <div class="bike-card-img-placeholder" style="display:none">⚡</div>`
+          : `<div class="bike-card-img-placeholder">⚡</div>`
+        }
+        <div class="bike-card-cat-badge">${escHtml(b.category)}</div>
+      </div>
+      <div class="bike-card-body">
+        <div class="bike-card-name">${escHtml(b.name)}</div>
+        <div class="bike-card-desc">${escHtml(b.desc) || 'Premium electric bike built for Indian roads with cutting-edge technology.'}</div>
+        ${(b.range || b.speed || b.power) ? `
+        <div class="bike-specs-row">
+          ${b.range ? `<div class="spec-cell"><div class="spec-cell-val">${escHtml(b.range)}</div><div class="spec-cell-key">Range</div></div>` : ''}
+          ${b.speed ? `<div class="spec-cell"><div class="spec-cell-val">${escHtml(b.speed)}</div><div class="spec-cell-key">Top Speed</div></div>` : ''}
+          ${b.power ? `<div class="spec-cell"><div class="spec-cell-val">${escHtml(b.power)}</div><div class="spec-cell-key">Motor</div></div>` : ''}
+        </div>` : ''}
+        <div class="bike-card-footer">
+          <div class="bike-price-wrap">
+            <div class="bike-price-label">Starting from</div>
+            <div class="bike-price">${formatINR(b.price)}</div>
+          </div>
+          <button class="enquire-btn" onclick="event.stopPropagation();enquireWhatsApp('${escHtml(b.name)}')">
+            Enquire →
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  initReveal();
+}
+
+function escHtml(str) {
+  return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ═══════════════════════════════════════
+// RENDER CONTACT
+// ═══════════════════════════════════════
+function renderContact(c) {
+  const details = document.getElementById('contactDetails');
+  const waFloat = document.getElementById('waFloat');
+  const footerSocials = document.getElementById('footerSocials');
+  const footerCopy = document.getElementById('footerCopy');
+
+  const phone    = c.phone    || '';
+  const whatsapp = c.whatsapp || c.phone || '';
+  const email    = c.email    || '';
+  const address  = c.address  || '';
+  const hours    = c.hours    || '';
+  const bizName  = c.biz_name || 'Sparkonev Bikes';
+  const city     = c.city     || 'India';
+
+  // WhatsApp float
+  if (whatsapp) {
+    const waNum = whatsapp.replace(/\D/g, '');
+    waFloat.href = `https://wa.me/${waNum}?text=Hi! I'm interested in your electric bikes.`;
+  }
+
+  // Footer
+  footerCopy.textContent = `© ${new Date().getFullYear()} ${bizName}. All rights reserved.`;
+  footerSocials.innerHTML = `
+    ${c.instagram ? `<a class="social-btn" href="${c.instagram}" target="_blank" title="Instagram">📸</a>` : ''}
+    ${c.facebook  ? `<a class="social-btn" href="${c.facebook}"  target="_blank" title="Facebook">📘</a>` : ''}
+    ${whatsapp    ? `<a class="social-btn" href="https://wa.me/${whatsapp.replace(/\D/g,'')}" target="_blank" title="WhatsApp">💬</a>` : ''}
+  `;
+
+  // Hero tagline
+  if (c.tagline) document.getElementById('heroTagline').textContent = c.tagline;
+
+  // Contact section
+  details.innerHTML = `
+    ${phone ? `
+    <div class="contact-row">
+      <div class="contact-row-icon">📞</div>
+      <div>
+        <div class="contact-row-label">Phone</div>
+        <div class="contact-row-val"><a href="tel:${phone}">${phone}</a></div>
+      </div>
+    </div>` : ''}
+    ${whatsapp ? `
+    <div class="contact-row">
+      <div class="contact-row-icon">💬</div>
+      <div>
+        <div class="contact-row-label">WhatsApp</div>
+        <div class="contact-row-val">
+          <a href="https://wa.me/${whatsapp.replace(/\D/g,'')}?text=Hi! I'm interested in your electric bikes." target="_blank">Chat with us on WhatsApp</a>
+        </div>
+      </div>
+    </div>` : ''}
+    ${email ? `
+    <div class="contact-row">
+      <div class="contact-row-icon">✉️</div>
+      <div>
+        <div class="contact-row-label">Email</div>
+        <div class="contact-row-val"><a href="mailto:${email}">${email}</a></div>
+      </div>
+    </div>` : ''}
+    ${address ? `
+    <div class="contact-row">
+      <div class="contact-row-icon">📍</div>
+      <div>
+        <div class="contact-row-label">Showroom</div>
+        <div class="contact-row-val">${address}</div>
+      </div>
+    </div>` : ''}
+    ${hours ? `
+    <div class="contact-row">
+      <div class="contact-row-icon">🕐</div>
+      <div>
+        <div class="contact-row-label">Opening Hours</div>
+        <div class="contact-row-val">${hours}</div>
+      </div>
+    </div>` : ''}
+    ${city ? `
+    <div class="contact-row">
+      <div class="contact-row-icon">🇮🇳</div>
+      <div>
+        <div class="contact-row-label">Location</div>
+        <div class="contact-row-val">${city}, India</div>
+      </div>
+    </div>` : ''}
+  `;
+}
+
+// ═══════════════════════════════════════
+// INIT — LOAD ALL DATA
+// ═══════════════════════════════════════
+let allBikes = [];
+async function loadAll() {
+  try {
+    const [bikes, contact] = await Promise.all([fetchBikes(), fetchContact()]);
+    allBikes = bikes;
+    renderBikes(bikes);
+    renderContact(contact);
+  } catch (err) {
+    document.getElementById('productsGrid').innerHTML = `
+      <div class="error-state">
+        <div class="error-icon">⚠️</div>
+        <h3>Could Not Load Bikes</h3>
+        <p>Make sure your Google Sheet is set to <strong>"Anyone with the link can view"</strong> and the API key is correct.</p>
+        <button class="retry-btn" onclick="loadAll()">🔄 Try Again</button>
+      </div>`;
+    document.getElementById('productsCount').textContent = 'Error loading';
+    document.getElementById('statCount').textContent = '?';
+  }
+}
+
+async function refreshData() {
+  showToast('🔄 Refreshing...');
+  await loadAll();
+  renderAdminPreview();
+  showToast('✅ Data refreshed!');
+}
+
+// ═══════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════
+
+
+
+
+// ═══════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════
+let adminUnlocked = false;
+function openAdmin() {
+  document.getElementById('adminOverlay').classList.add('open');
+  if (!adminUnlocked) {
+    document.getElementById('adminLogin').style.display = 'block';
+    document.getElementById('adminContent').style.display = 'none';
+  }
+}
+function closeAdmin() { document.getElementById('adminOverlay').classList.remove('open'); }
+function handleAdminOverlay(e) { if (e.target.id === 'adminOverlay') closeAdmin(); }
+
+function checkPass() {
+  const val = document.getElementById('adminPass').value;
+  if (val === ADMIN_PASSWORD) {
+    adminUnlocked = true;
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    document.getElementById('passError').style.display = 'none';
+    renderAdminPreview();
+  } else {
+    document.getElementById('passError').style.display = 'block';
+  }
+}
+
+function switchAdminTab(btn, tab) {
+  document.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.atab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+async function renderAdminPreview() {
+  // bikes preview
+  const bikeDiv = document.getElementById('adminBikePreview');
+  bikeDiv.innerHTML = '<div class="spinner" style="margin:1rem auto"></div>';
+  try {
+    const bikes = await fetchBikes();
+    if (!bikes.length) {
+      bikeDiv.innerHTML = '<p style="color:var(--muted);font-size:0.88rem">No bikes in sheet yet.</p>';
+    } else {
+      bikeDiv.innerHTML = bikes.map(b => `
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:6px;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase">${b.name}</div>
+            <div style="font-size:0.75rem;color:var(--muted);margin-top:3px">${b.category} · ${formatINR(b.price)} · ${b.range || '—'} range</div>
+          </div>
+          <div style="font-size:0.7rem;color:var(--success);border:1px solid var(--success);padding:0.25rem 0.6rem;border-radius:3px;background:rgba(0,187,85,0.08)">✓ Live</div>
+        </div>
+      `).join('');
+    }
+  } catch { bikeDiv.innerHTML = '<p style="color:var(--danger);font-size:0.88rem">⚠ Could not load sheet data.</p>'; }
+
+  // contact preview
+  const contactDiv = document.getElementById('adminContactPreview');
+  contactDiv.innerHTML = '<div class="spinner" style="margin:1rem auto"></div>';
+  try {
+    const c = await fetchContact();
+    const keys = ['biz_name','phone','email','whatsapp','address','hours','instagram','facebook','tagline','city'];
+    if (!Object.keys(c).length) {
+      contactDiv.innerHTML = '<p style="color:var(--muted);font-size:0.88rem">No contact info in sheet yet.</p>';
+    } else {
+      contactDiv.innerHTML = keys.filter(k => c[k]).map(k => `
+        <div style="display:flex;gap:1rem;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.85rem">
+          <div style="color:var(--volt);width:110px;flex-shrink:0;font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding-top:2px">${k}</div>
+          <div style="color:var(--white)">${c[k]}</div>
+        </div>
+      `).join('');
+    }
+  } catch { contactDiv.innerHTML = '<p style="color:var(--danger);font-size:0.88rem">⚠ Could not load contact data.</p>'; }
+}
+
+// ═══════════════════════════════════════
+// WHATSAPP ENQUIRY
+// ═══════════════════════════════════════
+function enquireWhatsApp(bikeName) {
+  const contact = document.getElementById('waFloat').href;
+  const waNum = contact.match(/wa\.me\/(\d+)/);
+  const num = waNum ? waNum[1] : '';
+  const msg = encodeURIComponent(`Hi! I'm interested in the ${bikeName}. Could you please share more details and pricing?`);
+  if (num) {
+    window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
+  } else {
+    showToast('📞 Please call us for enquiries!');
+  }
+}
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ═══════════════════════════════════════
+// MOBILE NAV
+// ═══════════════════════════════════════
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ═══════════════════════════════════════
+// SCROLL REVEAL
+// ═══════════════════════════════════════
+function initReveal() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+}
+
+// ═══════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  loadAll();
+  initReveal();
+});
+</script>
+</body>
+</html>
